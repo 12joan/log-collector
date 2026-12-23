@@ -4,6 +4,8 @@ $LOG_DIR = ENV.fetch('LOG_DIR') do
   File.expand_path('./tmp/logs', __dir__)
 end
 
+MAX_LENGTH = ENV.fetch('MAX_LENGTH', 1024).to_i
+
 class String
   def sanitize
     self.gsub(/[^[:print:]]/, '')
@@ -21,8 +23,8 @@ post '/' do
 
   if client_id.length == 0 || client_id.length > 36 || client_id.match(/[^a-z0-9\-]/)
     halt 400, 'Invalid client id'
-  elsif message.length > 1024
-    halt 400, 'Message cannot be longer than 1024 characters'
+  elsif message.length > MAX_LENGTH
+    halt 400, "Message cannot be longer than #{MAX_LENGTH} characters"
   else
     File.open(File.join($LOG_DIR, client_id + '.log'), 'a') do |f|
       f.puts "[#{request.ip}] [#{timestamp}] #{message}"
