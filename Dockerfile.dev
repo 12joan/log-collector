@@ -1,4 +1,4 @@
-FROM ruby:4.0.2-alpine
+FROM ruby:4.0.10-alpine
 
 RUN apk add build-base
 WORKDIR /app
